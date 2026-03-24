@@ -12,7 +12,6 @@ module Graphics.UI.GLFW.Types where
 import Control.DeepSeq  (NFData)
 import Data.Data        (Data)
 import Data.IORef       (IORef)
-import Data.Typeable    (Typeable)
 import Data.Word        (Word8)
 import Foreign.Ptr      (Ptr)
 import Foreign.C.Types  (CUChar(..))
@@ -38,7 +37,7 @@ data Error =
   | Error'FeatureUnavailable      -- ^ GLFW 3.4. Feature not available on this platform.
   | Error'FeatureUnimplemented    -- ^ GLFW 3.4. Feature not yet implemented for this platform.
   | Error'PlatformUnavailable     -- ^ GLFW 3.4. Requested platform is not available.
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData Error
 
@@ -59,7 +58,7 @@ data InitHint
   | InitHint'Platform            !Platform            -- ^ GLFW 3.4.
   | InitHint'AnglePlatformType   !AnglePlatformType   -- ^ GLFW 3.4.
   | InitHint'X11XcbVulkanSurface !Bool                -- ^ GLFW 3.4.
-  deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Data, Eq, Ord, Read, Show, Generic)
 
 instance NFData InitHint
 
@@ -72,7 +71,7 @@ data Platform
   | Platform'Wayland
   | Platform'X11
   | Platform'Null
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData Platform
 
@@ -86,7 +85,7 @@ data AnglePlatformType
   | AnglePlatformType'D3D11
   | AnglePlatformType'Vulkan
   | AnglePlatformType'Metal
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData AnglePlatformType
 
@@ -95,7 +94,7 @@ instance NFData AnglePlatformType
 data WaylandLibdecor
   = WaylandLibdecor'Prefer
   | WaylandLibdecor'Disable
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData WaylandLibdecor
 
@@ -105,7 +104,7 @@ data Version = Version
   { versionMajor    :: {-# UNPACK #-} !Int
   , versionMinor    :: {-# UNPACK #-} !Int
   , versionRevision :: {-# UNPACK #-} !Int
-  } deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
+  } deriving (Data, Eq, Ord, Read, Show, Generic)
 
 instance NFData Version
 
@@ -116,14 +115,14 @@ instance NFData Version
 -- See the <http://www.glfw.org/docs/3.3/monitor.html Monitor Guide>
 newtype Monitor = Monitor
   { unMonitor :: Ptr C'GLFWmonitor
-  } deriving (Data, Eq, Ord, Show, Typeable, Generic)
+  } deriving (Data, Eq, Ord, Show, Generic)
 
 -- | Part of the t'Graphics.UI.GLFW.MonitorCallback', for when a monitor gets
 -- connected or disconnected.
 data MonitorState =
     MonitorState'Connected
   | MonitorState'Disconnected
-  deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Data, Eq, Ord, Read, Show, Generic)
 
 instance NFData MonitorState
 
@@ -135,7 +134,7 @@ data VideoMode = VideoMode
   , videoModeGreenBits   :: {-# UNPACK #-} !Int
   , videoModeBlueBits    :: {-# UNPACK #-} !Int
   , videoModeRefreshRate :: {-# UNPACK #-} !Int
-  } deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
+  } deriving (Data, Eq, Ord, Read, Show, Generic)
 
 instance NFData VideoMode
 
@@ -147,7 +146,7 @@ data GammaRamp = GammaRamp
   { gammaRampRed   :: [Int]
   , gammaRampGreen :: [Int]
   , gammaRampBlue  :: [Int]
-  } deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
+  } deriving (Data, Eq, Ord, Read, Show, Generic)
 
 instance NFData GammaRamp
 
@@ -191,7 +190,7 @@ data WindowCallbacks = WindowCallbacks
 -- See the <http://www.glfw.org/docs/3.3/window.html Window Guide>
 newtype Window = Window
   { unWindow :: Ptr C'GLFWwindow
-  } deriving (Data, Eq, Ord, Show, Typeable, Generic)
+  } deriving (Data, Eq, Ord, Show, Generic)
 
 -- | Lets you set various window hints before creating a 'Window'.
 -- See <http://www.glfw.org/docs/3.3/window.html#window_hints Window Hints>,
@@ -246,7 +245,7 @@ data WindowHint =
   | WindowHint'Win32KeyboardMenu      !Bool                -- ^ GLFW 3.4.
   | WindowHint'Win32ShowDefault       !Bool                -- ^ GLFW 3.4.
   | WindowHint'WaylandAppId           !String              -- ^ GLFW 3.4.
-  deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Data, Eq, Ord, Read, Show, Generic)
 
 instance NFData WindowHint
 
@@ -260,7 +259,7 @@ data WindowAttrib
   | WindowAttrib'FocusOnShow
   | WindowAttrib'Hovered
   | WindowAttrib'MousePassthrough  -- ^ GLFW 3.4.
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData WindowAttrib
 
@@ -269,7 +268,7 @@ data ContextRobustness =
     ContextRobustness'NoRobustness
   | ContextRobustness'NoResetNotification
   | ContextRobustness'LoseContextOnReset
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData ContextRobustness
 
@@ -278,7 +277,7 @@ data OpenGLProfile =
     OpenGLProfile'Any
   | OpenGLProfile'Compat
   | OpenGLProfile'Core
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData OpenGLProfile
 
@@ -287,7 +286,7 @@ data ClientAPI =
     ClientAPI'NoAPI
   | ClientAPI'OpenGL
   | ClientAPI'OpenGLES
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData ClientAPI
 
@@ -303,7 +302,7 @@ data ContextCreationAPI
   = ContextCreationAPI'Native
   | ContextCreationAPI'EGL
   | ContextCreationAPI'OSMesa
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData ContextCreationAPI
 
@@ -318,7 +317,7 @@ data ContextReleaseBehavior
   = ContextReleaseBehavior'Any
   | ContextReleaseBehavior'None
   | ContextReleaseBehavior'Flush
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData ContextReleaseBehavior
 
@@ -448,7 +447,7 @@ data Key =
   | Key'RightAlt
   | Key'RightSuper
   | Key'Menu
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData Key
 
@@ -457,7 +456,7 @@ data KeyState =
     KeyState'Pressed
   | KeyState'Released
   | KeyState'Repeating
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData KeyState
 
@@ -479,7 +478,7 @@ data Joystick =
   | Joystick'14
   | Joystick'15
   | Joystick'16
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData Joystick
 
@@ -488,7 +487,7 @@ instance NFData Joystick
 data JoystickButtonState =
     JoystickButtonState'Pressed
   | JoystickButtonState'Released
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData JoystickButtonState
 
@@ -497,7 +496,7 @@ instance NFData JoystickButtonState
 data JoystickState
   = JoystickState'Connected
   | JoystickState'Disconnected
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData JoystickState
 
@@ -514,7 +513,7 @@ data JoystickHatState
   | JoystickHatState'RightDown
   | JoystickHatState'LeftUp
   | JoystickHatState'LeftDown
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData JoystickHatState
 
@@ -528,7 +527,7 @@ data MouseButton =
   | MouseButton'6
   | MouseButton'7
   | MouseButton'8
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData MouseButton
 
@@ -537,7 +536,7 @@ instance NFData MouseButton
 data MouseButtonState =
     MouseButtonState'Pressed
   | MouseButtonState'Released
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData MouseButtonState
 
@@ -545,7 +544,7 @@ instance NFData MouseButtonState
 data CursorState =
     CursorState'InWindow
   | CursorState'NotInWindow
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData CursorState
 
@@ -556,7 +555,7 @@ data CursorInputMode =
   | CursorInputMode'Hidden
   | CursorInputMode'Disabled
   | CursorInputMode'Captured  -- ^ GLFW 3.4. Confines cursor to window content area.
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData CursorInputMode
 
@@ -569,7 +568,7 @@ instance NFData CursorInputMode
 data StickyKeysInputMode =
     StickyKeysInputMode'Enabled
   | StickyKeysInputMode'Disabled
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData StickyKeysInputMode
 
@@ -577,7 +576,7 @@ instance NFData StickyKeysInputMode
 data StickyMouseButtonsInputMode =
     StickyMouseButtonsInputMode'Enabled
   | StickyMouseButtonsInputMode'Disabled
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData StickyMouseButtonsInputMode
 
@@ -589,7 +588,7 @@ data ModifierKeys = ModifierKeys
   , modifierKeysSuper    :: !Bool
   , modifierKeysCapsLock :: !Bool
   , modifierKeysNumLock  :: !Bool
-  } deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
+  } deriving (Data, Eq, Ord, Read, Show, Generic)
 
 instance NFData ModifierKeys
 
@@ -614,7 +613,7 @@ data GamepadButton
   | GamepadButton'Circle
   | GamepadButton'Square
   | GamepadButton'Triangle
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData GamepadButton
 
@@ -622,7 +621,7 @@ instance NFData GamepadButton
 data GamepadButtonState
   = GamepadButtonState'Pressed
   | GamepadButtonState'Released
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData GamepadButtonState
 
@@ -634,7 +633,7 @@ data GamepadAxis
   | GamepadAxis'RightY
   | GamepadAxis'LeftTrigger
   | GamepadAxis'RightTrigger
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData GamepadAxis
 
@@ -645,7 +644,7 @@ data GamepadState = GamepadState
                     , getAxisState :: GamepadAxis -> Float
                       -- ^ Returns a value in the range [-1.0, 1.0] for the
                       -- given game axis
-                    } deriving (Typeable, Generic)
+                    } deriving (Generic)
 
 instance Eq GamepadState where
   a == b =
@@ -662,7 +661,7 @@ data Image = Image
   { imageWidth  :: {-# UNPACK #-} !Int
   , imageHeight :: {-# UNPACK #-} !Int
   , imagePixels :: [CUChar]
-  } deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
+  } deriving (Data, Eq, Ord, Read, Show, Generic)
 
 -- | Create an image given the function to generate 8-bit RGBA values based on
 -- the pixel location.
@@ -682,7 +681,7 @@ instance NFData Image
 -- | Represents a GLFW cursor.
 newtype Cursor = Cursor
   { unCursor :: Ptr C'GLFWcursor
-  } deriving (Data, Eq, Ord, Show, Typeable, Generic)
+  } deriving (Data, Eq, Ord, Show, Generic)
 
 -- | Lets you use one of the standard cursor appearnaces that the local
 -- system theme provides for.
@@ -701,7 +700,7 @@ data StandardCursorShape =
   | StandardCursorShape'ResizeNESW    -- ^ GLFW 3.4.
   | StandardCursorShape'ResizeAll     -- ^ GLFW 3.4.
   | StandardCursorShape'NotAllowed    -- ^ GLFW 3.4.
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Generic)
 
 instance NFData StandardCursorShape
 

@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-|
 
@@ -259,7 +260,9 @@ import Control.Monad         (when, liftM, forM)
 import Data.Array.IArray     (Array, array)
 import Data.Bits             (shiftR, shiftL, (.&.), (.|.))
 import Data.IORef            (IORef, atomicModifyIORef, newIORef, readIORef)
+#if !MIN_VERSION_base(4,20,0)
 import Data.List             (foldl')
+#endif
 import Data.Word             (Word8, Word16, Word32, Word64)
 import Foreign.C.String      (peekCString, withCString, CString)
 import Foreign.C.Types       (CUInt, CInt, CUShort, CFloat(..))
