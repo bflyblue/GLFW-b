@@ -1,5 +1,5 @@
 name:         GLFW-b
-version:      3.3.9.1
+version:      3.4.0.0
 category:     Graphics
 
 author:       Brian Lewis <brian@lorf.org>
@@ -18,9 +18,8 @@ description:
   .
   GLFW-b depends on bindings-GLFW
   (<http://hackage.haskell.org/package/bindings-GLFW>), which, as of the time
-  of this writing, binds to GLFW 3.3.9, released 2023-12-13
-  (<http://www.glfw.org/Version-3.3.0-released.html>
-  <http://www.glfw.org/changelog.html>).
+  of this writing, binds to GLFW 3.4, released 2024-02-23
+  (<http://www.glfw.org/changelog.html>).
   .
   If you've used GLFW < 3 before, you should read the transition guide
   (<http://www.glfw.org/docs/3.0/moving.html>).
@@ -54,7 +53,7 @@ library
       base          <  5
     , deepseq       >= 1.1.0.0
     , array         >= 0.5.3.0
-    , bindings-GLFW >= 3.3.9.2
+    , bindings-GLFW >= 3.4.0.0
 
 --------------------------------------------------------------------------------
 

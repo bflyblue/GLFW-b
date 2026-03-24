@@ -25,7 +25,7 @@ main = do
     GLFW.setErrorCallback $ Just $ \e s ->
         putStrLn $ unwords ["###", show e, show s]
 
-    GLFW.initHint GLFW.InitHint'CocoaChdirResources False
+    GLFW.initHint $ GLFW.InitHint'CocoaChdirResources False
     True <- GLFW.init
 
     Just mon <- GLFW.getPrimaryMonitor
@@ -49,8 +49,8 @@ main = do
 
 versionMajor, versionMinor, versionRevision :: Int
 versionMajor = 3
-versionMinor = 3
-versionRevision = 9
+versionMinor = 4
+versionRevision = 0
 
 giveItTime :: IO ()
 giveItTime = threadDelay 500000
@@ -80,12 +80,12 @@ between n (l,h) = n >= l && n <= h
 
 videoModeLooksValid :: GLFW.VideoMode -> Bool
 videoModeLooksValid vm = and
-    [ GLFW.videoModeWidth       vm `between` (0,4000)
-    , GLFW.videoModeHeight      vm `between` (0,3000)
-    , GLFW.videoModeRedBits     vm `between` (0,  32)
-    , GLFW.videoModeGreenBits   vm `between` (0,  32)
-    , GLFW.videoModeBlueBits    vm `between` (0,  32)
-    , GLFW.videoModeRefreshRate vm `between` (0, 120)
+    [ GLFW.videoModeWidth       vm `between` (0, 7680)
+    , GLFW.videoModeHeight      vm `between` (0, 4320)
+    , GLFW.videoModeRedBits     vm `between` (0,   32)
+    , GLFW.videoModeGreenBits   vm `between` (0,   32)
+    , GLFW.videoModeBlueBits    vm `between` (0,   32)
+    , GLFW.videoModeRefreshRate vm `between` (0,  240)
     ]
 
 --------------------------------------------------------------------------------
@@ -106,6 +106,8 @@ tests mon win =
       [ testCase "getVersion"       test_getVersion
       , testCase "getVersionString" test_getVersionString
       , testCase "getError"         test_getError
+      , glfwTest "getPlatform"       test_getPlatform
+      , glfwTest "platformSupported" test_platformSupported
       ]
     , testGroup "Monitor handling"
       [ glfwTest "getMonitors"              test_getMonitors
@@ -135,6 +137,7 @@ tests mon win =
       , glfwTest "window close flag"            $ test_window_close_flag win
       , glfwTest "setWindowOpacity"             $ test_window_opacity win
       , glfwTest "setWindowTitle"               $ test_setWindowTitle win
+      , glfwTest "getWindowTitle"               $ test_getWindowTitle win
       , glfwTest "window pos"                   $ test_window_pos win
       , glfwTest "window size"                  $ test_window_size win
       , glfwTest "getWindowFrameSize"           $ test_getWindowFrameSize win
@@ -201,6 +204,23 @@ test_getVersionString = do
 
 test_getError :: IO ()
 test_getError = GLFW.getError >>= assertBool "Got GLFW error!" . isNothing
+
+test_getPlatform :: IO ()
+test_getPlatform = do
+    p <- GLFW.getPlatform
+    assertBool "Got a valid platform" $ p `elem`
+      [ GLFW.Platform'Win32
+      , GLFW.Platform'Cocoa
+      , GLFW.Platform'Wayland
+      , GLFW.Platform'X11
+      , GLFW.Platform'Null
+      ]
+
+test_platformSupported :: IO ()
+test_platformSupported = do
+    p <- GLFW.getPlatform
+    supported <- GLFW.platformSupported p
+    assertBool "Current platform is supported" supported
 
 test_getMonitors :: IO ()
 test_getMonitors = do
@@ -314,6 +334,12 @@ test_window_opacity win = do
 test_setWindowTitle :: GLFW.Window -> IO ()
 test_setWindowTitle win =
     GLFW.setWindowTitle win "some new title"
+
+test_getWindowTitle :: GLFW.Window -> IO ()
+test_getWindowTitle win = do
+    GLFW.setWindowTitle win "test title 123"
+    mt <- GLFW.getWindowTitle win
+    mt @?= Just "test title 123"
 
 -- This is a little strange. Depending on your window manager, etc, after
 -- setting the window position to (x,y), the actual new window position might
