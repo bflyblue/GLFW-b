@@ -1,0 +1,49 @@
+{
+  "nodes": {
+    "bindings-GLFW": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1774363092,
+        "narHash": "sha256-7siDleE7HDuQAO7TonOOQAI73n4NEZ/hPKSdNgEKFqk=",
+        "owner": "bflyblue",
+        "repo": "bindings-GLFW",
+        "rev": "5e9135a84c290a35ba1cc62ca54adac27b3d4315",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bflyblue",
+        "ref": "flake",
+        "repo": "bindings-GLFW",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1774244481,
+        "narHash": "sha256-4XfMXU0DjN83o6HWZoKG9PegCvKvIhNUnRUI19vzTcQ=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "4590696c8693fea477850fe379a01544293ca4e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-25.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "bindings-GLFW": "bindings-GLFW",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
