@@ -93,19 +93,33 @@ instance C C'GLFWvidmode VideoMode where
 
 instance C CInt StandardCursorShape where
   fromC v
-    | v == c'GLFW_ARROW_CURSOR     = StandardCursorShape'Arrow
-    | v == c'GLFW_IBEAM_CURSOR     = StandardCursorShape'IBeam
-    | v == c'GLFW_CROSSHAIR_CURSOR = StandardCursorShape'Crosshair
-    | v == c'GLFW_HAND_CURSOR      = StandardCursorShape'Hand
-    | v == c'GLFW_HRESIZE_CURSOR   = StandardCursorShape'HResize
-    | v == c'GLFW_VRESIZE_CURSOR   = StandardCursorShape'VResize
+    | v == c'GLFW_ARROW_CURSOR          = StandardCursorShape'Arrow
+    | v == c'GLFW_IBEAM_CURSOR          = StandardCursorShape'IBeam
+    | v == c'GLFW_CROSSHAIR_CURSOR      = StandardCursorShape'Crosshair
+    | v == c'GLFW_HAND_CURSOR           = StandardCursorShape'Hand
+    | v == c'GLFW_HRESIZE_CURSOR        = StandardCursorShape'HResize
+    | v == c'GLFW_VRESIZE_CURSOR        = StandardCursorShape'VResize
+    | v == c'GLFW_POINTING_HAND_CURSOR  = StandardCursorShape'PointingHand
+    | v == c'GLFW_RESIZE_EW_CURSOR      = StandardCursorShape'ResizeEW
+    | v == c'GLFW_RESIZE_NS_CURSOR      = StandardCursorShape'ResizeNS
+    | v == c'GLFW_RESIZE_NWSE_CURSOR    = StandardCursorShape'ResizeNWSE
+    | v == c'GLFW_RESIZE_NESW_CURSOR    = StandardCursorShape'ResizeNESW
+    | v == c'GLFW_RESIZE_ALL_CURSOR     = StandardCursorShape'ResizeAll
+    | v == c'GLFW_NOT_ALLOWED_CURSOR    = StandardCursorShape'NotAllowed
     | otherwise = error $ "C CInt StandardCursorShape fromC: " ++ show v
-  toC  StandardCursorShape'Arrow     = c'GLFW_ARROW_CURSOR
-  toC  StandardCursorShape'IBeam     = c'GLFW_IBEAM_CURSOR
-  toC  StandardCursorShape'Crosshair = c'GLFW_CROSSHAIR_CURSOR
-  toC  StandardCursorShape'Hand      = c'GLFW_HAND_CURSOR
-  toC  StandardCursorShape'HResize   = c'GLFW_HRESIZE_CURSOR
-  toC  StandardCursorShape'VResize   = c'GLFW_VRESIZE_CURSOR
+  toC  StandardCursorShape'Arrow        = c'GLFW_ARROW_CURSOR
+  toC  StandardCursorShape'IBeam        = c'GLFW_IBEAM_CURSOR
+  toC  StandardCursorShape'Crosshair    = c'GLFW_CROSSHAIR_CURSOR
+  toC  StandardCursorShape'Hand         = c'GLFW_HAND_CURSOR
+  toC  StandardCursorShape'HResize      = c'GLFW_HRESIZE_CURSOR
+  toC  StandardCursorShape'VResize      = c'GLFW_VRESIZE_CURSOR
+  toC  StandardCursorShape'PointingHand = c'GLFW_POINTING_HAND_CURSOR
+  toC  StandardCursorShape'ResizeEW     = c'GLFW_RESIZE_EW_CURSOR
+  toC  StandardCursorShape'ResizeNS     = c'GLFW_RESIZE_NS_CURSOR
+  toC  StandardCursorShape'ResizeNWSE   = c'GLFW_RESIZE_NWSE_CURSOR
+  toC  StandardCursorShape'ResizeNESW   = c'GLFW_RESIZE_NESW_CURSOR
+  toC  StandardCursorShape'ResizeAll    = c'GLFW_RESIZE_ALL_CURSOR
+  toC  StandardCursorShape'NotAllowed   = c'GLFW_NOT_ALLOWED_CURSOR
 
 --------------------------------------------------------------------------------
 
@@ -128,6 +142,10 @@ instance C CInt Error where
     | v == c'GLFW_VERSION_UNAVAILABLE = Error'VersionUnavailable
     | v == c'GLFW_PLATFORM_ERROR = Error'PlatformError
     | v == c'GLFW_FORMAT_UNAVAILABLE = Error'FormatUnavailable
+    | v == c'GLFW_CURSOR_UNAVAILABLE = Error'CursorUnavailable
+    | v == c'GLFW_FEATURE_UNAVAILABLE = Error'FeatureUnavailable
+    | v == c'GLFW_FEATURE_UNIMPLEMENTED = Error'FeatureUnimplemented
+    | v == c'GLFW_PLATFORM_UNAVAILABLE = Error'PlatformUnavailable
     | otherwise = error $ "C CInt Error fromC: " ++ show v
   toC Error'NotInitialized = c'GLFW_NOT_INITIALIZED
   toC Error'NoCurrentContext = c'GLFW_NO_CURRENT_CONTEXT
@@ -138,16 +156,52 @@ instance C CInt Error where
   toC Error'VersionUnavailable = c'GLFW_VERSION_UNAVAILABLE
   toC Error'PlatformError = c'GLFW_PLATFORM_ERROR
   toC Error'FormatUnavailable = c'GLFW_FORMAT_UNAVAILABLE
+  toC Error'CursorUnavailable = c'GLFW_CURSOR_UNAVAILABLE
+  toC Error'FeatureUnavailable = c'GLFW_FEATURE_UNAVAILABLE
+  toC Error'FeatureUnimplemented = c'GLFW_FEATURE_UNIMPLEMENTED
+  toC Error'PlatformUnavailable = c'GLFW_PLATFORM_UNAVAILABLE
 
-instance C CInt InitHint where
+instance C CInt Platform where
   fromC v
-    | v == c'GLFW_JOYSTICK_HAT_BUTTONS = InitHint'JoystickHatButtons
-    | v == c'GLFW_COCOA_CHDIR_RESOURCES = InitHint'CocoaChdirResources
-    | v == c'GLFW_COCOA_MENUBAR = InitHint'CocoaMenubar
-    | otherwise = error $ "C CInt InitHint fromC: " ++ show v
-  toC InitHint'JoystickHatButtons = c'GLFW_JOYSTICK_HAT_BUTTONS
-  toC InitHint'CocoaChdirResources = c'GLFW_COCOA_CHDIR_RESOURCES
-  toC InitHint'CocoaMenubar = c'GLFW_COCOA_MENUBAR
+    | v == c'GLFW_ANY_PLATFORM = Platform'Any
+    | v == c'GLFW_PLATFORM_WIN32 = Platform'Win32
+    | v == c'GLFW_PLATFORM_COCOA = Platform'Cocoa
+    | v == c'GLFW_PLATFORM_WAYLAND = Platform'Wayland
+    | v == c'GLFW_PLATFORM_X11 = Platform'X11
+    | v == c'GLFW_PLATFORM_NULL = Platform'Null
+    | otherwise = error $ "C CInt Platform fromC: " ++ show v
+  toC Platform'Any = c'GLFW_ANY_PLATFORM
+  toC Platform'Win32 = c'GLFW_PLATFORM_WIN32
+  toC Platform'Cocoa = c'GLFW_PLATFORM_COCOA
+  toC Platform'Wayland = c'GLFW_PLATFORM_WAYLAND
+  toC Platform'X11 = c'GLFW_PLATFORM_X11
+  toC Platform'Null = c'GLFW_PLATFORM_NULL
+
+instance C CInt AnglePlatformType where
+  fromC v
+    | v == c'GLFW_ANGLE_PLATFORM_TYPE_NONE = AnglePlatformType'None
+    | v == c'GLFW_ANGLE_PLATFORM_TYPE_OPENGL = AnglePlatformType'OpenGL
+    | v == c'GLFW_ANGLE_PLATFORM_TYPE_OPENGLES = AnglePlatformType'OpenGLES
+    | v == c'GLFW_ANGLE_PLATFORM_TYPE_D3D9 = AnglePlatformType'D3D9
+    | v == c'GLFW_ANGLE_PLATFORM_TYPE_D3D11 = AnglePlatformType'D3D11
+    | v == c'GLFW_ANGLE_PLATFORM_TYPE_VULKAN = AnglePlatformType'Vulkan
+    | v == c'GLFW_ANGLE_PLATFORM_TYPE_METAL = AnglePlatformType'Metal
+    | otherwise = error $ "C CInt AnglePlatformType fromC: " ++ show v
+  toC AnglePlatformType'None = c'GLFW_ANGLE_PLATFORM_TYPE_NONE
+  toC AnglePlatformType'OpenGL = c'GLFW_ANGLE_PLATFORM_TYPE_OPENGL
+  toC AnglePlatformType'OpenGLES = c'GLFW_ANGLE_PLATFORM_TYPE_OPENGLES
+  toC AnglePlatformType'D3D9 = c'GLFW_ANGLE_PLATFORM_TYPE_D3D9
+  toC AnglePlatformType'D3D11 = c'GLFW_ANGLE_PLATFORM_TYPE_D3D11
+  toC AnglePlatformType'Vulkan = c'GLFW_ANGLE_PLATFORM_TYPE_VULKAN
+  toC AnglePlatformType'Metal = c'GLFW_ANGLE_PLATFORM_TYPE_METAL
+
+instance C CInt WaylandLibdecor where
+  fromC v
+    | v == c'GLFW_WAYLAND_PREFER_LIBDECOR = WaylandLibdecor'Prefer
+    | v == c'GLFW_WAYLAND_DISABLE_LIBDECOR = WaylandLibdecor'Disable
+    | otherwise = error $ "C CInt WaylandLibdecor fromC: " ++ show v
+  toC WaylandLibdecor'Prefer = c'GLFW_WAYLAND_PREFER_LIBDECOR
+  toC WaylandLibdecor'Disable = c'GLFW_WAYLAND_DISABLE_LIBDECOR
 
 instance C CInt MonitorState where
   fromC v
@@ -644,10 +698,12 @@ instance C CInt CursorInputMode where
     | v == c'GLFW_CURSOR_NORMAL = CursorInputMode'Normal
     | v == c'GLFW_CURSOR_HIDDEN = CursorInputMode'Hidden
     | v == c'GLFW_CURSOR_DISABLED = CursorInputMode'Disabled
+    | v == c'GLFW_CURSOR_CAPTURED = CursorInputMode'Captured
     | otherwise = error $ "C CInt CursorInputMode fromC: " ++ show v
   toC CursorInputMode'Normal = c'GLFW_CURSOR_NORMAL
   toC CursorInputMode'Hidden = c'GLFW_CURSOR_HIDDEN
   toC CursorInputMode'Disabled = c'GLFW_CURSOR_DISABLED
+  toC CursorInputMode'Captured = c'GLFW_CURSOR_CAPTURED
 
 instance C CInt StickyKeysInputMode where
   fromC v
@@ -673,6 +729,7 @@ instance C CInt WindowAttrib where
     | v == c'GLFW_AUTO_ICONIFY = WindowAttrib'AutoIconify
     | v == c'GLFW_FOCUS_ON_SHOW = WindowAttrib'FocusOnShow
     | v == c'GLFW_HOVERED = WindowAttrib'Hovered
+    | v == c'GLFW_MOUSE_PASSTHROUGH = WindowAttrib'MousePassthrough
     | otherwise = error $ "C CInt WindowAttrib fromC: " ++ show v
   toC WindowAttrib'Decorated = c'GLFW_DECORATED
   toC WindowAttrib'Resizable = c'GLFW_RESIZABLE
@@ -680,6 +737,7 @@ instance C CInt WindowAttrib where
   toC WindowAttrib'AutoIconify = c'GLFW_AUTO_ICONIFY
   toC WindowAttrib'FocusOnShow = c'GLFW_FOCUS_ON_SHOW
   toC WindowAttrib'Hovered = c'GLFW_HOVERED
+  toC WindowAttrib'MousePassthrough = c'GLFW_MOUSE_PASSTHROUGH
 
 --------------------------------------------------------------------------------
 

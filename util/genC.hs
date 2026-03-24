@@ -179,20 +179,34 @@ simpleCInfos =
 
   , SimpleCInfo "CInt" "StandardCursorShape"
       [ "fromC v"
-      , "  | v == c'GLFW_ARROW_CURSOR     = StandardCursorShape'Arrow"
-      , "  | v == c'GLFW_IBEAM_CURSOR     = StandardCursorShape'IBeam"
-      , "  | v == c'GLFW_CROSSHAIR_CURSOR = StandardCursorShape'Crosshair"
-      , "  | v == c'GLFW_HAND_CURSOR      = StandardCursorShape'Hand"
-      , "  | v == c'GLFW_HRESIZE_CURSOR   = StandardCursorShape'HResize"
-      , "  | v == c'GLFW_VRESIZE_CURSOR   = StandardCursorShape'VResize"
+      , "  | v == c'GLFW_ARROW_CURSOR          = StandardCursorShape'Arrow"
+      , "  | v == c'GLFW_IBEAM_CURSOR          = StandardCursorShape'IBeam"
+      , "  | v == c'GLFW_CROSSHAIR_CURSOR      = StandardCursorShape'Crosshair"
+      , "  | v == c'GLFW_HAND_CURSOR           = StandardCursorShape'Hand"
+      , "  | v == c'GLFW_HRESIZE_CURSOR        = StandardCursorShape'HResize"
+      , "  | v == c'GLFW_VRESIZE_CURSOR        = StandardCursorShape'VResize"
+      , "  | v == c'GLFW_POINTING_HAND_CURSOR  = StandardCursorShape'PointingHand"
+      , "  | v == c'GLFW_RESIZE_EW_CURSOR      = StandardCursorShape'ResizeEW"
+      , "  | v == c'GLFW_RESIZE_NS_CURSOR      = StandardCursorShape'ResizeNS"
+      , "  | v == c'GLFW_RESIZE_NWSE_CURSOR    = StandardCursorShape'ResizeNWSE"
+      , "  | v == c'GLFW_RESIZE_NESW_CURSOR    = StandardCursorShape'ResizeNESW"
+      , "  | v == c'GLFW_RESIZE_ALL_CURSOR     = StandardCursorShape'ResizeAll"
+      , "  | v == c'GLFW_NOT_ALLOWED_CURSOR    = StandardCursorShape'NotAllowed"
       , "  | otherwise = error $ \"C CInt StandardCursorShape fromC: \" ++ show v"
       ]
-      [ "toC  StandardCursorShape'Arrow     = c'GLFW_ARROW_CURSOR"
-      , "toC  StandardCursorShape'IBeam     = c'GLFW_IBEAM_CURSOR"
-      , "toC  StandardCursorShape'Crosshair = c'GLFW_CROSSHAIR_CURSOR"
-      , "toC  StandardCursorShape'Hand      = c'GLFW_HAND_CURSOR"
-      , "toC  StandardCursorShape'HResize   = c'GLFW_HRESIZE_CURSOR"
-      , "toC  StandardCursorShape'VResize   = c'GLFW_VRESIZE_CURSOR"
+      [ "toC  StandardCursorShape'Arrow        = c'GLFW_ARROW_CURSOR"
+      , "toC  StandardCursorShape'IBeam        = c'GLFW_IBEAM_CURSOR"
+      , "toC  StandardCursorShape'Crosshair    = c'GLFW_CROSSHAIR_CURSOR"
+      , "toC  StandardCursorShape'Hand         = c'GLFW_HAND_CURSOR"
+      , "toC  StandardCursorShape'HResize      = c'GLFW_HRESIZE_CURSOR"
+      , "toC  StandardCursorShape'VResize      = c'GLFW_VRESIZE_CURSOR"
+      , "toC  StandardCursorShape'PointingHand = c'GLFW_POINTING_HAND_CURSOR"
+      , "toC  StandardCursorShape'ResizeEW     = c'GLFW_RESIZE_EW_CURSOR"
+      , "toC  StandardCursorShape'ResizeNS     = c'GLFW_RESIZE_NS_CURSOR"
+      , "toC  StandardCursorShape'ResizeNWSE   = c'GLFW_RESIZE_NWSE_CURSOR"
+      , "toC  StandardCursorShape'ResizeNESW   = c'GLFW_RESIZE_NESW_CURSOR"
+      , "toC  StandardCursorShape'ResizeAll    = c'GLFW_RESIZE_ALL_CURSOR"
+      , "toC  StandardCursorShape'NotAllowed   = c'GLFW_NOT_ALLOWED_CURSOR"
       ]
    ]
 
@@ -207,20 +221,40 @@ cInfos =
         , ( "c'GLFW_TRUE",  "True"  )
         ]
     , CInfo "CInt" "Error"
-        [ ( "c'GLFW_NOT_INITIALIZED",     "Error'NotInitialized"     )
-        , ( "c'GLFW_NO_CURRENT_CONTEXT",  "Error'NoCurrentContext"   )
-        , ( "c'GLFW_INVALID_ENUM",        "Error'InvalidEnum"        )
-        , ( "c'GLFW_INVALID_VALUE",       "Error'InvalidValue"       )
-        , ( "c'GLFW_OUT_OF_MEMORY",       "Error'OutOfMemory"        )
-        , ( "c'GLFW_API_UNAVAILABLE",     "Error'ApiUnavailable"     )
-        , ( "c'GLFW_VERSION_UNAVAILABLE", "Error'VersionUnavailable" )
-        , ( "c'GLFW_PLATFORM_ERROR",      "Error'PlatformError"      )
-        , ( "c'GLFW_FORMAT_UNAVAILABLE",  "Error'FormatUnavailable"  )
+        [ ( "c'GLFW_NOT_INITIALIZED",       "Error'NotInitialized"       )
+        , ( "c'GLFW_NO_CURRENT_CONTEXT",    "Error'NoCurrentContext"     )
+        , ( "c'GLFW_INVALID_ENUM",          "Error'InvalidEnum"          )
+        , ( "c'GLFW_INVALID_VALUE",         "Error'InvalidValue"         )
+        , ( "c'GLFW_OUT_OF_MEMORY",         "Error'OutOfMemory"          )
+        , ( "c'GLFW_API_UNAVAILABLE",       "Error'ApiUnavailable"       )
+        , ( "c'GLFW_VERSION_UNAVAILABLE",   "Error'VersionUnavailable"   )
+        , ( "c'GLFW_PLATFORM_ERROR",        "Error'PlatformError"        )
+        , ( "c'GLFW_FORMAT_UNAVAILABLE",    "Error'FormatUnavailable"    )
+        , ( "c'GLFW_CURSOR_UNAVAILABLE",    "Error'CursorUnavailable"    )
+        , ( "c'GLFW_FEATURE_UNAVAILABLE",   "Error'FeatureUnavailable"   )
+        , ( "c'GLFW_FEATURE_UNIMPLEMENTED", "Error'FeatureUnimplemented" )
+        , ( "c'GLFW_PLATFORM_UNAVAILABLE",  "Error'PlatformUnavailable"  )
         ]
-    , CInfo "CInt" "InitHint"
-        [ ( "c'GLFW_JOYSTICK_HAT_BUTTONS",  "InitHint'JoystickHatButtons" )
-        , ( "c'GLFW_COCOA_CHDIR_RESOURCES", "InitHint'CocoaChdirResources" )
-        , ( "c'GLFW_COCOA_MENUBAR",         "InitHint'CocoaMenubar" )
+    , CInfo "CInt" "Platform"
+        [ ( "c'GLFW_ANY_PLATFORM",      "Platform'Any"     )
+        , ( "c'GLFW_PLATFORM_WIN32",    "Platform'Win32"   )
+        , ( "c'GLFW_PLATFORM_COCOA",    "Platform'Cocoa"   )
+        , ( "c'GLFW_PLATFORM_WAYLAND",  "Platform'Wayland" )
+        , ( "c'GLFW_PLATFORM_X11",      "Platform'X11"     )
+        , ( "c'GLFW_PLATFORM_NULL",     "Platform'Null"    )
+        ]
+    , CInfo "CInt" "AnglePlatformType"
+        [ ( "c'GLFW_ANGLE_PLATFORM_TYPE_NONE",    "AnglePlatformType'None"    )
+        , ( "c'GLFW_ANGLE_PLATFORM_TYPE_OPENGL",  "AnglePlatformType'OpenGL"  )
+        , ( "c'GLFW_ANGLE_PLATFORM_TYPE_OPENGLES", "AnglePlatformType'OpenGLES" )
+        , ( "c'GLFW_ANGLE_PLATFORM_TYPE_D3D9",    "AnglePlatformType'D3D9"    )
+        , ( "c'GLFW_ANGLE_PLATFORM_TYPE_D3D11",   "AnglePlatformType'D3D11"   )
+        , ( "c'GLFW_ANGLE_PLATFORM_TYPE_VULKAN",  "AnglePlatformType'Vulkan"  )
+        , ( "c'GLFW_ANGLE_PLATFORM_TYPE_METAL",   "AnglePlatformType'Metal"   )
+        ]
+    , CInfo "CInt" "WaylandLibdecor"
+        [ ( "c'GLFW_WAYLAND_PREFER_LIBDECOR",  "WaylandLibdecor'Prefer"  )
+        , ( "c'GLFW_WAYLAND_DISABLE_LIBDECOR", "WaylandLibdecor'Disable" )
         ]
     , CInfo "CInt" "MonitorState"
         [ ( "c'GLFW_CONNECTED",  "MonitorState'Connected"    )
@@ -471,6 +505,7 @@ cInfos =
         [ ( "c'GLFW_CURSOR_NORMAL",   "CursorInputMode'Normal"   )
         , ( "c'GLFW_CURSOR_HIDDEN",   "CursorInputMode'Hidden"   )
         , ( "c'GLFW_CURSOR_DISABLED", "CursorInputMode'Disabled" )
+        , ( "c'GLFW_CURSOR_CAPTURED", "CursorInputMode'Captured" )
         ]
     , CInfo "CInt" "StickyKeysInputMode"
         [ ( "c'GLFW_TRUE",  "StickyKeysInputMode'Enabled" )
@@ -481,11 +516,12 @@ cInfos =
         , ( "c'GLFW_FALSE", "StickyMouseButtonsInputMode'Disabled" )
         ]
     , CInfo "CInt" "WindowAttrib"
-        [ ( "c'GLFW_DECORATED",     "WindowAttrib'Decorated"   )
-        , ( "c'GLFW_RESIZABLE",     "WindowAttrib'Resizable"   )
-        , ( "c'GLFW_FLOATING",      "WindowAttrib'Floating"    )
-        , ( "c'GLFW_AUTO_ICONIFY",  "WindowAttrib'AutoIconify" )
-        , ( "c'GLFW_FOCUS_ON_SHOW", "WindowAttrib'FocusOnShow" )
-        , ( "c'GLFW_HOVERED",       "WindowAttrib'Hovered"     )
+        [ ( "c'GLFW_DECORATED",        "WindowAttrib'Decorated"        )
+        , ( "c'GLFW_RESIZABLE",        "WindowAttrib'Resizable"        )
+        , ( "c'GLFW_FLOATING",         "WindowAttrib'Floating"         )
+        , ( "c'GLFW_AUTO_ICONIFY",     "WindowAttrib'AutoIconify"      )
+        , ( "c'GLFW_FOCUS_ON_SHOW",    "WindowAttrib'FocusOnShow"      )
+        , ( "c'GLFW_HOVERED",          "WindowAttrib'Hovered"          )
+        , ( "c'GLFW_MOUSE_PASSTHROUGH", "WindowAttrib'MousePassthrough" )
         ]
     ]
