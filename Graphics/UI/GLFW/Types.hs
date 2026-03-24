@@ -23,17 +23,21 @@ import Bindings.GLFW
 --------------------------------------------------------------------------------
 -- Error handling
 
--- | An enum for one of the <http://www.glfw.org/docs/3.3/group__errors.html#ga196e125ef261d94184e2b55c05762f14 GLFW error codes>.
+-- | An enum for one of the <https://www.glfw.org/docs/3.4/group__errors.html GLFW error codes>.
 data Error =
-    Error'NotInitialized -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#ga2374ee02c177f12e1fa76ff3ed15e14a doc>
-  | Error'NoCurrentContext -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#gaa8290386e9528ccb9e42a3a4e16fc0d0 doc>
-  | Error'InvalidEnum -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#ga76f6bb9c4eea73db675f096b404593ce doc>
-  | Error'InvalidValue -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#gaaf2ef9aa8202c2b82ac2d921e554c687 doc>
-  | Error'OutOfMemory -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#ga9023953a2bcb98c2906afd071d21ee7f doc>
-  | Error'ApiUnavailable -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#ga56882b290db23261cc6c053c40c2d08e doc>
-  | Error'VersionUnavailable -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#gad16c5565b4a69f9c2a9ac2c0dbc89462 doc>
-  | Error'PlatformError -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#gad44162d78100ea5e87cdd38426b8c7a1 doc>
-  | Error'FormatUnavailable -- ^ <http://www.glfw.org/docs/3.3/group__errors.html#ga196e125ef261d94184e2b55c05762f14 doc>
+    Error'NotInitialized
+  | Error'NoCurrentContext
+  | Error'InvalidEnum
+  | Error'InvalidValue
+  | Error'OutOfMemory
+  | Error'ApiUnavailable
+  | Error'VersionUnavailable
+  | Error'PlatformError
+  | Error'FormatUnavailable
+  | Error'CursorUnavailable      -- ^ GLFW 3.4. Cursor shape not available.
+  | Error'FeatureUnavailable      -- ^ GLFW 3.4. Feature not available on this platform.
+  | Error'FeatureUnimplemented    -- ^ GLFW 3.4. Feature not yet implemented for this platform.
+  | Error'PlatformUnavailable     -- ^ GLFW 3.4. Requested platform is not available.
   deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
 
 instance NFData Error
@@ -42,15 +46,58 @@ instance NFData Error
 -- Initialization and version information
 
 -- | Initialization hints are set before glfwInit and affect how the library
--- behaves until termination. Hints are set with glfwInitHint. See
--- <https://www.glfw.org/docs/3.3/intro_guide.html#init_hints Init Hints>
+-- behaves until termination. Hints are set with 'Graphics.UI.GLFW.initHint'.
+-- See <https://www.glfw.org/docs/3.4/intro_guide.html#init_hints Init Hints>.
+--
+-- In GLFW 3.4, this type changed from a simple enum to a value-carrying sum
+-- type (matching the 'WindowHint' pattern). This is a breaking API change.
 data InitHint
-  = InitHint'JoystickHatButtons
-  | InitHint'CocoaChdirResources
-  | InitHint'CocoaMenubar
-  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+  = InitHint'JoystickHatButtons  !Bool
+  | InitHint'CocoaChdirResources !Bool
+  | InitHint'CocoaMenubar        !Bool
+  | InitHint'WaylandLibdecor     !WaylandLibdecor     -- ^ GLFW 3.4.
+  | InitHint'Platform            !Platform            -- ^ GLFW 3.4.
+  | InitHint'AnglePlatformType   !AnglePlatformType   -- ^ GLFW 3.4.
+  | InitHint'X11XcbVulkanSurface !Bool                -- ^ GLFW 3.4.
+  deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
 
 instance NFData InitHint
+
+-- | Runtime platform selection (GLFW 3.4).
+-- See <https://www.glfw.org/docs/3.4/group__init.html#gab12eabfb056e395941b05e7a20f6785d GLFW_PLATFORM>.
+data Platform
+  = Platform'Any
+  | Platform'Win32
+  | Platform'Cocoa
+  | Platform'Wayland
+  | Platform'X11
+  | Platform'Null
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+
+instance NFData Platform
+
+-- | ANGLE rendering backend (GLFW 3.4).
+-- See <https://www.glfw.org/docs/3.4/group__init.html#ga5765b983b6397bdc5aebca6feac42116 GLFW_ANGLE_PLATFORM_TYPE>.
+data AnglePlatformType
+  = AnglePlatformType'None
+  | AnglePlatformType'OpenGL
+  | AnglePlatformType'OpenGLES
+  | AnglePlatformType'D3D9
+  | AnglePlatformType'D3D11
+  | AnglePlatformType'Vulkan
+  | AnglePlatformType'Metal
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+
+instance NFData AnglePlatformType
+
+-- | Wayland libdecor hint (GLFW 3.4).
+-- See <https://www.glfw.org/docs/3.4/group__init.html#ga4dce0f3b98a5cf27b13a3a0d3ad3dbe2 GLFW_WAYLAND_LIBDECOR>.
+data WaylandLibdecor
+  = WaylandLibdecor'Prefer
+  | WaylandLibdecor'Disable
+  deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
+
+instance NFData WaylandLibdecor
 
 -- | The library version of the GLFW implementation in use.
 -- See <http://www.glfw.org/docs/3.3/intro.html#intro_version Version Management>
@@ -192,6 +239,13 @@ data WindowHint =
   | WindowHint'CocoaFrameName         !String
   | WindowHint'X11ClassName           !String
   | WindowHint'X11InstanceName        !String
+  | WindowHint'MousePassthrough       !Bool                -- ^ GLFW 3.4.
+  | WindowHint'PositionX              !(Maybe Int)         -- ^ GLFW 3.4. 'Nothing' for any position.
+  | WindowHint'PositionY              !(Maybe Int)         -- ^ GLFW 3.4. 'Nothing' for any position.
+  | WindowHint'ScaleFramebuffer       !Bool                -- ^ GLFW 3.4.
+  | WindowHint'Win32KeyboardMenu      !Bool                -- ^ GLFW 3.4.
+  | WindowHint'Win32ShowDefault       !Bool                -- ^ GLFW 3.4.
+  | WindowHint'WaylandAppId           !String              -- ^ GLFW 3.4.
   deriving (Data, Eq, Ord, Read, Show, Typeable, Generic)
 
 instance NFData WindowHint
@@ -205,6 +259,7 @@ data WindowAttrib
   | WindowAttrib'AutoIconify
   | WindowAttrib'FocusOnShow
   | WindowAttrib'Hovered
+  | WindowAttrib'MousePassthrough  -- ^ GLFW 3.4.
   deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
 
 instance NFData WindowAttrib
@@ -500,6 +555,7 @@ data CursorInputMode =
     CursorInputMode'Normal
   | CursorInputMode'Hidden
   | CursorInputMode'Disabled
+  | CursorInputMode'Captured  -- ^ GLFW 3.4. Confines cursor to window content area.
   deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
 
 instance NFData CursorInputMode
@@ -638,6 +694,13 @@ data StandardCursorShape =
   | StandardCursorShape'Hand
   | StandardCursorShape'HResize
   | StandardCursorShape'VResize
+  | StandardCursorShape'PointingHand  -- ^ GLFW 3.4.
+  | StandardCursorShape'ResizeEW      -- ^ GLFW 3.4.
+  | StandardCursorShape'ResizeNS      -- ^ GLFW 3.4.
+  | StandardCursorShape'ResizeNWSE    -- ^ GLFW 3.4.
+  | StandardCursorShape'ResizeNESW    -- ^ GLFW 3.4.
+  | StandardCursorShape'ResizeAll     -- ^ GLFW 3.4.
+  | StandardCursorShape'NotAllowed    -- ^ GLFW 3.4.
   deriving (Bounded, Data, Enum, Eq, Ord, Read, Show, Typeable, Generic)
 
 instance NFData StandardCursorShape
