@@ -25,6 +25,9 @@ module Graphics.UI.GLFW
 
     -- * Initialization and version information
   , Version (..)
+  , Platform           (..)
+  , AnglePlatformType  (..)
+  , WaylandLibdecor    (..)
     --
   , init
   , InitHint(..)
@@ -35,6 +38,8 @@ module Graphics.UI.GLFW
   , getError
   , clearError
   , rawMouseMotionSupported
+  , getPlatform
+  , platformSupported
 
     -- * Monitor handling
   , Monitor
@@ -78,6 +83,7 @@ module Graphics.UI.GLFW
   , getWindowOpacity
   , setWindowOpacity
   , setWindowTitle
+  , getWindowTitle
   , getWindowPos
   , setWindowPos
   , getWindowSize
@@ -224,6 +230,7 @@ module Graphics.UI.GLFW
   , getWGLContext
   , getCocoaMonitor
   , getCocoaWindow
+  , getCocoaView
   , getNSGLContext
   , getX11Display
   , getX11Adapter
@@ -462,10 +469,19 @@ withGLFWImage (Image w h pxs) f =
 init :: IO Bool
 init = fromC `fmap` c'glfwInit
 
--- | This function sets hints for the next initialization of GLFW. See
--- <https://www.glfw.org/docs/3.3/group__init.html#ga110fd1d3f0412822b4f1908c026f724a glfwInitHint>
-initHint :: InitHint -> Bool -> IO ()
-initHint hint val = c'glfwInitHint (toC hint) (toC val)
+-- | This function sets hints for the next initialization of GLFW.
+-- See <https://www.glfw.org/docs/3.4/group__init.html#ga110fd1d3f0412822b4f1908c026f724a glfwInitHint>.
+--
+-- In GLFW 3.4 the signature changed from @InitHint -> Bool -> IO ()@ to
+-- @InitHint -> IO ()@. Each 'InitHint' constructor now carries its own value.
+initHint :: InitHint -> IO ()
+initHint (InitHint'JoystickHatButtons  x) = c'glfwInitHint c'GLFW_JOYSTICK_HAT_BUTTONS  (toC x)
+initHint (InitHint'CocoaChdirResources x) = c'glfwInitHint c'GLFW_COCOA_CHDIR_RESOURCES (toC x)
+initHint (InitHint'CocoaMenubar        x) = c'glfwInitHint c'GLFW_COCOA_MENUBAR         (toC x)
+initHint (InitHint'WaylandLibdecor     x) = c'glfwInitHint c'GLFW_WAYLAND_LIBDECOR      (toC x)
+initHint (InitHint'Platform            x) = c'glfwInitHint c'GLFW_PLATFORM              (toC x)
+initHint (InitHint'AnglePlatformType   x) = c'glfwInitHint c'GLFW_ANGLE_PLATFORM_TYPE   (toC x)
+initHint (InitHint'X11XcbVulkanSurface x) = c'glfwInitHint c'GLFW_X11_XCB_VULKAN_SURFACE (toC x)
 
 -- | Cleans up GLFW and puts the library into an uninitialized state.
 -- Once you call this, you must initilize the library again.
@@ -526,6 +542,20 @@ clearError = c'glfwGetError nullPtr >> pure ()
 -- See <https://www.glfw.org/docs/3.3/group__input.html#gae4ee0dbd0d256183e1ea4026d897e1c2 glfwRawMouseMotionSupported>
 rawMouseMotionSupported :: IO Bool
 rawMouseMotionSupported = fromC <$> c'glfwRawMouseMotionSupported
+
+-- | Get the currently selected platform.
+-- See <https://www.glfw.org/docs/3.4/group__init.html#ga1b4e0b3bb39ee78643ec82ae24e3b16f glfwGetPlatform>.
+--
+-- @since GLFW 3.4
+getPlatform :: IO Platform
+getPlatform = fromC <$> c'glfwGetPlatform
+
+-- | Check if a platform is supported on this binary.
+-- See <https://www.glfw.org/docs/3.4/group__init.html#ga6a8fd67231087e5a68c17a63e7776f50 glfwPlatformSupported>.
+--
+-- @since GLFW 3.4
+platformSupported :: Platform -> IO Bool
+platformSupported p = fromC <$> c'glfwPlatformSupported (toC p)
 
 --------------------------------------------------------------------------------
 -- Monitor handling
@@ -798,6 +828,19 @@ windowHint (WindowHint'CocoaGraphicsSwitching x) =
 windowHint (WindowHint'CocoaFrameName  x) = setStringHint c'GLFW_COCOA_FRAME_NAME  x
 windowHint (WindowHint'X11ClassName    x) = setStringHint c'GLFW_X11_CLASS_NAME    x
 windowHint (WindowHint'X11InstanceName x) = setStringHint c'GLFW_X11_INSTANCE_NAME x
+windowHint (WindowHint'MousePassthrough  x) =
+  c'glfwWindowHint c'GLFW_MOUSE_PASSTHROUGH       (toC x)
+windowHint (WindowHint'PositionX         x) =
+  c'glfwWindowHint c'GLFW_POSITION_X               (maybe c'GLFW_ANY_POSITION toC x)
+windowHint (WindowHint'PositionY         x) =
+  c'glfwWindowHint c'GLFW_POSITION_Y               (maybe c'GLFW_ANY_POSITION toC x)
+windowHint (WindowHint'ScaleFramebuffer  x) =
+  c'glfwWindowHint c'GLFW_SCALE_FRAMEBUFFER        (toC x)
+windowHint (WindowHint'Win32KeyboardMenu x) =
+  c'glfwWindowHint c'GLFW_WIN32_KEYBOARD_MENU      (toC x)
+windowHint (WindowHint'Win32ShowDefault  x) =
+  c'glfwWindowHint c'GLFW_WIN32_SHOWDEFAULT         (toC x)
+windowHint (WindowHint'WaylandAppId      x) = setStringHint c'GLFW_WAYLAND_APP_ID   x
 
 -- | Creates a new window.
 -- Note: If running in GHCI don't forget to @:set -fno-ghci-sandbox@ or you
@@ -928,6 +971,17 @@ setWindowOpacity win op = c'glfwSetWindowOpacity (toC win) (CFloat op)
 setWindowTitle :: Window -> String -> IO ()
 setWindowTitle win title =
     withCString title $ c'glfwSetWindowTitle (toC win)
+
+-- | Get the title of the specified window.
+-- See <https://www.glfw.org/docs/3.4/group__window.html#gafb3cdc45297e06581650de0fb0312e43 glfwGetWindowTitle>.
+--
+-- @since GLFW 3.4
+getWindowTitle :: Window -> IO (Maybe String)
+getWindowTitle win = do
+    p <- c'glfwGetWindowTitle (toC win)
+    if p == nullPtr
+      then return Nothing
+      else Just <$> peekCString p
 
 -- | Gets the window's position (in screen coordinates).
 -- See <http://www.glfw.org/docs/3.3/group__window.html#ga73cb526c000876fd8ddf571570fdb634 glfwGetWindowPos>
@@ -1873,11 +1927,11 @@ createWindowSurface i win acs s
 -- and at your own risk.
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#gac84f63a3f9db145b9435e5e0dbc4183d glfwGetWin32Adapter>
-getWin32Adapter :: Window -> IO CString
+getWin32Adapter :: Monitor -> IO CString
 getWin32Adapter = c'glfwGetWin32Adapter . toC
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#gac408b09a330749402d5d1fa1f5894dd9 glfwGetWin32Monitor>
-getWin32Monitor :: Window -> IO CString
+getWin32Monitor :: Monitor -> IO CString
 getWin32Monitor = c'glfwGetWin32Monitor . toC
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#gafe5079aa79038b0079fc09d5f0a8e667 glfwGetWin32Window>
@@ -1889,12 +1943,18 @@ getWGLContext :: Window -> IO (Ptr ())
 getWGLContext = c'glfwGetWGLContext . toC
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#gaf22f429aec4b1aab316142d66d9be3e6 glfwGetCocoaMonitor>
-getCocoaMonitor :: Window -> IO (Ptr Word32)
+getCocoaMonitor :: Monitor -> IO (Ptr Word32)
 getCocoaMonitor = c'glfwGetCocoaMonitor . toC
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#gac3ed9d495d0c2bb9652de5a50c648715 glfwGetCocoaWindow>
 getCocoaWindow :: Window -> IO (Ptr ())
 getCocoaWindow = c'glfwGetCocoaWindow . toC
+
+-- | See <https://www.glfw.org/docs/3.4/group__native.html#ga7ed43fa5a06740e8ee408b2799780ada glfwGetCocoaView>.
+--
+-- @since GLFW 3.4
+getCocoaView :: Window -> IO (Ptr ())
+getCocoaView = c'glfwGetCocoaView . toC
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#ga559e002e3cd63c979881770cd4dc63bc glfwGetNSGLContext>
 getNSGLContext :: Window -> IO (Ptr ())
@@ -1905,11 +1965,11 @@ getX11Display :: IO (Ptr display)
 getX11Display = c'glfwGetX11Display
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#ga088fbfa80f50569402b41be71ad66e40 glfwGetX11Adapter>
-getX11Adapter :: Window -> IO Word64
+getX11Adapter :: Monitor -> IO Word64
 getX11Adapter = c'glfwGetX11Adapter . toC
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#gab2f8cc043905e9fa9b12bfdbbcfe874c glfwGetX11Monitor>
-getX11Monitor :: Window -> IO Word64
+getX11Monitor :: Monitor -> IO Word64
 getX11Monitor = c'glfwGetX11Monitor . toC
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#ga90ca676322740842db446999a1b1f21d glfwGetX11Window>
@@ -1937,7 +1997,7 @@ getWaylandDisplay :: IO (Ptr wl_display)
 getWaylandDisplay = c'glfwGetWaylandDisplay
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#gab10427a667b6cd91eec7709f7a906bd3 glfwGetWaylandMonitor>
-getWaylandMonitor :: Window -> IO (Ptr wl_output)
+getWaylandMonitor :: Monitor -> IO (Ptr wl_output)
 getWaylandMonitor = c'glfwGetWaylandMonitor . toC
 
 -- | See <http://www.glfw.org/docs/3.3/group__native.html#ga4738d7aca4191363519a9a641c3ab64c glfwGetWaylandWindow>
